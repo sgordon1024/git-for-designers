@@ -1,0 +1,137 @@
+<!-- @dsCard group="Handout" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git for Designers — cheat sheet</title>
+<style>
+  :root {
+    --ink: #16102a;
+    --muted: #5d5478;
+    --pink: #c4128f;
+    --cyan: #0a7f8f;
+    --green: #0a7f4f;
+    --line: #d9d2ea;
+    --chip: #f4f0fb;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--mono);
+    color: var(--ink);
+    background: #ffffff;
+    padding: 28px 34px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--ink); padding-bottom: 8px; margin-bottom: 14px; }
+  h1 { font-size: 21px; letter-spacing: .04em; }
+  h1 span { color: var(--pink); }
+  header .tag { color: var(--muted); font-size: 10.5px; text-align: right; }
+  h2 { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--pink); margin: 14px 0 6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 3.5px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .g { color: var(--green); }
+
+  .word { display: grid; grid-template-columns: 74px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .word b { color: var(--ink); font-size: 12px; }
+  .word .say { color: var(--green); }
+  .word .def { color: var(--muted); }
+
+  .prompt { border: 1.5px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; background: var(--chip); }
+  .prompt b { display: block; color: var(--cyan); margin-bottom: 3px; font-size: 11.5px; }
+  .prompt p { white-space: pre-wrap; }
+
+  .rules { margin: 4px 0 0 0; list-style: none; }
+  .rules li { padding: 2.5px 0 2.5px 22px; position: relative; }
+  .rules li::before { content: "0" counter(r); counter-increment: r; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+  .rules { counter-reset: r; }
+
+  footer { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); font-size: 10px; display: flex; justify-content: space-between; }
+
+  @media print {
+    body { padding: 0; font-size: 10.5px; }
+    @page { margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GIT FOR DESIGNERS <span>· cheat sheet</span></h1>
+  <div class="tag">say it, don't type it — you never need the commands,<br>only the words and the judgment</div>
+</header>
+
+<div class="cols">
+  <div>
+    <h2>Figma → git translation</h2>
+    <table>
+      <tr><th>in figma you…</th><th>in git that's…</th></tr>
+      <tr><td>scroll version history</td><td>commits</td></tr>
+      <tr><td>create a branch to explore</td><td>a branch (same word)</td></tr>
+      <tr><td>share a file for review</td><td>a pull request (PR)</td></tr>
+      <tr><td>publish to the team library</td><td>merging to main</td></tr>
+      <tr><td>trust autosave</td><td>⚠ nothing saved until you commit</td></tr>
+    </table>
+
+    <h2>The eight words — and what to say</h2>
+    <div class="word"><b>repo</b><div><span class="def">the project + its entire history, in one folder</span><br><span class="say">"What's the state of this repo?"</span></div></div>
+    <div class="word"><b>clone</b><div><span class="def">your local copy of the team's repo (once per project)</span><br><span class="say">"Clone [repo] so I can work on it."</span></div></div>
+    <div class="word"><b>branch</b><div><span class="def">a parallel timeline — main stays safe; name it design/…</span><br><span class="say">"Make me a branch for the nav redesign."</span></div></div>
+    <div class="word"><b>commit</b><div><span class="def">a named save point you chose — small &amp; honest</span><br><span class="say">"Commit that with a clear message."</span></div></div>
+    <div class="word"><b>diff</b><div><span class="def">exactly what changed: red = was, green = is. THE skill.</span><br><span class="say">"Show me exactly what changed."</span></div></div>
+    <div class="word"><b>PR</b><div><span class="def">review before it's real — design review for code</span><br><span class="say">"Open a pull request and describe what changed."</span></div></div>
+    <div class="word"><b>merge</b><div><span class="def">publish to library — your change becomes shared truth</span><br><span class="say">"Merge it back into main."</span></div></div>
+    <div class="word"><b>conflict</b><div><span class="def">two branches changed the same line — a design question, not an error</span><br><span class="say">"Show me both versions. Keep the new copy AND the accent button."</span></div></div>
+
+    <h2>Rules of the road</h2>
+    <ol class="rules">
+      <li>Never work on main. Branch first, always.</li>
+      <li>Commit small, name honestly.</li>
+      <li>Read every diff — AI drafts, you decide.</li>
+      <li>A human owns every merge. "The AI did it" is never an answer.</li>
+      <li>Your PR says what was generated and what you authored.</li>
+    </ol>
+  </div>
+
+  <div>
+    <h2>Steal these prompts (point at your real repo)</h2>
+
+    <div class="prompt"><b>1 · Brief the build agent</b>
+      <p>Use existing components from [component library path]. Use tokens from [tokens path] — no raw hex, no magic numbers. Match the patterns in [a similar feature]. Generate the happy path plus error, loading, and disabled states; leave the empty state and success screen as TODO stubs — I'll write those. List every place you had to improvise. Show the file plan before writing code.</p>
+    </div>
+
+    <div class="prompt"><b>2 · Annotate, don't one-shot (the second pass is the quality)</b>
+      <p>Go back through the diff you generated: replace every improvised element with the closest real component, replace every raw value with a token (list any value with no matching token), and flag any copy you invented so I can rewrite it. Do not add features — only swap toward the system.</p>
+    </div>
+
+    <div class="prompt"><b>3 · Pre-PR self-review</b>
+      <p>Review this branch and report pass/fail per item with file + line: all UI uses system components · no hardcoded colors/spacing/type · error + loading states for every async action · empty/success screens hand-authored · no dead code · labels, focus order, contrast checked · copy reads human.</p>
+    </div>
+
+    <div class="prompt"><b>4 · PR description with the AI split called out</b>
+      <p>Write the PR description: what the feature does and which bet it serves · generated vs hand-authored (which files came from the agent) · where I overrode the agent and why · what still needs careful human eyes. Short — a reviewer should know where to look in under a minute.</p>
+    </div>
+
+    <h2>If something goes wrong</h2>
+    <table>
+      <tr><td>Made a mess on a branch</td><td class="g">"Throw this branch away and start me a fresh one."</td></tr>
+      <tr><td>Merged the wrong thing</td><td class="g">"Revert that merge, keep the history."</td></tr>
+      <tr><td>Lost? Anywhere, anytime</td><td class="g">"What's the state of this repo?"</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <span>practice repo: git for designers / demo / practice-repo · reset.sh restores everything</span>
+  <span>Steve Gordon · WillowTree</span>
+</footer>
+
+</body>
+</html>
