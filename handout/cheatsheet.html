@@ -1,62 +1,63 @@
 <!-- @dsCard group="Handout" -->
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git for Designers — cheat sheet</title>
+<!-- Styled with the Baseline design system: baseline/tokens/seed.css sets the accent, warm neutrals, and Geist Mono. -->
+<link rel="stylesheet" href="baseline/styles.css">
 <style>
-  :root {
-    --ink: #16102a;
-    --muted: #5d5478;
-    --pink: #c4128f;
-    --cyan: #0a7f8f;
-    --green: #0a7f4f;
-    --line: #d9d2ea;
-    --chip: #f4f0fb;
-    --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: var(--mono);
-    color: var(--ink);
-    background: #ffffff;
-    padding: 28px 34px;
-    font-size: 11.5px;
-    line-height: 1.45;
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid var(--ink); padding-bottom: 8px; margin-bottom: 14px; }
-  h1 { font-size: 21px; letter-spacing: .04em; }
-  h1 span { color: var(--pink); }
-  header .tag { color: var(--muted); font-size: 10.5px; text-align: right; }
-  h2 { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--pink); margin: 14px 0 6px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  /* Baseline ships no webfonts. A brand font is an opt-in the project loads itself. */
+  @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400 600; font-display: swap;
+    src: url("fonts/GeistMono-normal.woff2") format("woff2"); }
+
+  body { max-width: 1040px; margin: 0 auto; padding: var(--space-8) var(--space-8) var(--space-6); font-size: var(--text-sm); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6);
+    padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-default); }
+  h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug); }
+  h1 span { color: var(--text-tertiary); font-weight: 400; white-space: nowrap; }
+  header .tag { color: var(--text-secondary); font-size: var(--text-xs); text-align: right; }
+  h2 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-2xs); font-weight: 500; letter-spacing: var(--tracking-wider);
+    text-transform: uppercase; color: var(--text-tertiary); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-8); }
 
   table { border-collapse: collapse; width: 100%; }
-  td, th { padding: 3.5px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  th { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .g { color: var(--green); }
+  td, th { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+  th { font-size: var(--text-2xs); font-weight: 500; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-tertiary); }
 
-  .word { display: grid; grid-template-columns: 74px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
-  .word b { color: var(--ink); font-size: 12px; }
-  .word .say { color: var(--green); }
-  .word .def { color: var(--muted); }
+  /* what you'd actually say to Claude */
+  .say { display: inline-block; margin-top: var(--space-1); padding: 1px var(--space-2); border-radius: var(--radius-xs);
+    background: var(--surface-sunken); color: var(--text-primary); }
 
-  .prompt { border: 1.5px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 6px; padding: 7px 9px; margin-bottom: 8px; background: var(--chip); }
-  .prompt b { display: block; color: var(--cyan); margin-bottom: 3px; font-size: 11.5px; }
-  .prompt p { white-space: pre-wrap; }
+  .word { display: grid; grid-template-columns: 84px 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+  .word b { font-weight: 600; }
+  .word .def { color: var(--text-secondary); }
 
-  .rules { margin: 4px 0 0 0; list-style: none; }
-  .rules li { padding: 2.5px 0 2.5px 22px; position: relative; }
-  .rules li::before { content: "0" counter(r); counter-increment: r; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
-  .rules { counter-reset: r; }
+  .prompt { margin-bottom: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md); background: var(--bg-secondary); }
+  .prompt b { display: block; margin-bottom: var(--space-1); font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); }
+  .prompt p { margin: 0; white-space: pre-wrap; color: var(--text-secondary); }
 
-  footer { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); font-size: 10px; display: flex; justify-content: space-between; }
+  .rules { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+  .rules li { position: relative; padding: var(--space-1) 0 var(--space-1) var(--space-8); }
+  .rules li::before { content: "0" counter(r); counter-increment: r; position: absolute; left: 0; color: var(--text-tertiary); font-weight: 600; }
 
+  footer { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-6); padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle); color: var(--text-tertiary); font-size: var(--text-2xs); }
+
+  @media (max-width: 760px) {
+    body { padding: var(--space-6) var(--space-4); }
+    header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+    header .tag { text-align: left; }
+    header .tag br { display: none; }
+    .cols { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: var(--space-1); }
+  }
   @media print {
     body { padding: 0; font-size: 10.5px; }
+    h2 { margin-top: var(--space-4); }
     @page { margin: 12mm; }
   }
 </style>
@@ -121,9 +122,9 @@
 
     <h2>If something goes wrong</h2>
     <table>
-      <tr><td>Made a mess on a branch</td><td class="g">"Throw this branch away and start me a fresh one."</td></tr>
-      <tr><td>Merged the wrong thing</td><td class="g">"Revert that merge, keep the history."</td></tr>
-      <tr><td>Lost? Anywhere, anytime</td><td class="g">"What's the state of this repo?"</td></tr>
+      <tr><td>Made a mess on a branch</td><td><span class="say">"Throw this branch away and start me a fresh one."</span></td></tr>
+      <tr><td>Merged the wrong thing</td><td><span class="say">"Revert that merge, keep the history."</span></td></tr>
+      <tr><td>Lost? Anywhere, anytime</td><td><span class="say">"What's the state of this repo?"</span></td></tr>
     </table>
   </div>
 </div>
